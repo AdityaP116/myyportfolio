@@ -29,10 +29,14 @@ npm run dev
 ## Available Scripts
 
 - `npm run dev` — Start the Vite development server on port 3000
-- `npm run build` — Build the production bundle into `dist/`
+- `npm run build` — Run TypeScript type checking (`tsc --noEmit`) and build the production bundle into `dist/`
 - `npm run preview` — Preview the production build locally
 - `npm run lint` — Run TypeScript type checking (`tsc --noEmit`)
-- `npm run clean` — Remove `dist/` build artifacts
+- `npm run clean` — Cross-platform cleanup of `dist/` build artifacts
+
+## Deployment (Vercel)
+
+Configured via [vercel.json](vercel.json) using the Vite preset (`npm run build` → `dist/`) with security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`), `React.lazy()` code splitting for secondary views/modals, an application `ErrorBoundary`, and non-render-blocking Google Fonts loading.
 
 ## Connect
 
