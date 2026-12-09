@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
@@ -13,13 +13,27 @@ import { TechnicalToolkitSection } from './components/TechnicalToolkitSection';
 import { CredentialsSection } from './components/CredentialsSection';
 import { DraftsSection } from './components/DraftsSection';
 import { CallToActionSection } from './components/CallToActionSection';
-import { ProjectsIndexView } from './components/ProjectsIndexView';
-import { AboutView } from './components/AboutView';
-import { NotesView } from './components/NotesView';
-import { ArchitectureModal } from './components/ArchitectureModal';
-import { ResumeModal } from './components/ResumeModal';
-import { NoteReaderModal } from './components/NoteReaderModal';
-import { ContactModal } from './components/ContactModal';
+const ProjectsIndexView = lazy(() =>
+  import('./components/ProjectsIndexView').then((m) => ({ default: m.ProjectsIndexView }))
+);
+const AboutView = lazy(() =>
+  import('./components/AboutView').then((m) => ({ default: m.AboutView }))
+);
+const NotesView = lazy(() =>
+  import('./components/NotesView').then((m) => ({ default: m.NotesView }))
+);
+const ArchitectureModal = lazy(() =>
+  import('./components/ArchitectureModal').then((m) => ({ default: m.ArchitectureModal }))
+);
+const ResumeModal = lazy(() =>
+  import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
+const NoteReaderModal = lazy(() =>
+  import('./components/NoteReaderModal').then((m) => ({ default: m.NoteReaderModal }))
+);
+const ContactModal = lazy(() =>
+  import('./components/ContactModal').then((m) => ({ default: m.ContactModal }))
+);
 import { PORTFOLIO_PROJECTS, ProjectItem, NoteItem } from './data/portfolioData';
 
 export default function App() {
@@ -99,25 +113,27 @@ export default function App() {
           </div>
         )}
 
-        {currentTab === 'projects' && (
-          <ProjectsIndexView
-            projects={PORTFOLIO_PROJECTS}
-            onOpenProjectDeepDive={(prj) => setSelectedProject(prj)}
-            onNavigateToNotes={() => handleNavigate('notes')}
-          />
-        )}
+        <Suspense fallback={null}>
+          {currentTab === 'projects' && (
+            <ProjectsIndexView
+              projects={PORTFOLIO_PROJECTS}
+              onOpenProjectDeepDive={(prj) => setSelectedProject(prj)}
+              onNavigateToNotes={() => handleNavigate('notes')}
+            />
+          )}
 
-        {currentTab === 'about' && (
-          <AboutView
-            onNavigateToProjects={() => handleNavigate('projects')}
-            onOpenResume={() => setIsResumeOpen(true)}
-            onOpenContact={() => setIsContactOpen(true)}
-          />
-        )}
+          {currentTab === 'about' && (
+            <AboutView
+              onNavigateToProjects={() => handleNavigate('projects')}
+              onOpenResume={() => setIsResumeOpen(true)}
+              onOpenContact={() => setIsContactOpen(true)}
+            />
+          )}
 
-        {currentTab === 'notes' && (
-          <NotesView onOpenNote={(note) => setSelectedNote(note)} />
-        )}
+          {currentTab === 'notes' && (
+            <NotesView onOpenNote={(note) => setSelectedNote(note)} />
+          )}
+        </Suspense>
       </main>
 
       {/* Global Footer */}
@@ -127,30 +143,32 @@ export default function App() {
         onOpenContact={() => setIsContactOpen(true)}
       />
 
-      {/* Architecture Deep-Dive Modal */}
-      <ArchitectureModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      <Suspense fallback={null}>
+        {/* Architecture Deep-Dive Modal */}
+        <ArchitectureModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
 
-      {/* Full Résumé Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-        onOpenContact={() => setIsContactOpen(true)}
-      />
+        {/* Full Résumé Modal */}
+        <ResumeModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+          onOpenContact={() => setIsContactOpen(true)}
+        />
 
-      {/* Technical Note Reader Modal */}
-      <NoteReaderModal
-        note={selectedNote}
-        onClose={() => setSelectedNote(null)}
-      />
+        {/* Technical Note Reader Modal */}
+        <NoteReaderModal
+          note={selectedNote}
+          onClose={() => setSelectedNote(null)}
+        />
 
-      {/* Direct Contact Modal */}
-      <ContactModal
-        isOpen={isContactOpen}
-        onClose={() => setIsContactOpen(false)}
-      />
+        {/* Direct Contact Modal */}
+        <ContactModal
+          isOpen={isContactOpen}
+          onClose={() => setIsContactOpen(false)}
+        />
+      </Suspense>
     </div>
   );
 }

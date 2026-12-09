@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
 
 interface HeroSectionProps {
   onExploreProjects: () => void;
@@ -96,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 className="inline-flex items-center gap-2 px-space-lg py-2.5 rounded bg-on-surface text-surface-container-lowest font-body-sm text-body-sm font-medium hover:bg-primary hover:text-on-primary transition-colors shadow-sm cursor-pointer"
               >
                 <span>Explore Projects</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
               <button
