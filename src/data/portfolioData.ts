@@ -49,6 +49,96 @@ export interface NoteItem {
 
 export const PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
+    id: 'opspilot-ai',
+    prjCode: 'PRJ-00',
+    title: 'OpsPilot AI',
+    subtitle: 'Autonomous AI SRE · Incident Response',
+    status: 'Active Prototype',
+    description: 'Autonomous AI SRE and on-call incident response platform that detects service degradation, investigates root causes using evidence-backed AI, proposes validated fixes with human approval, and verifies recovery.',
+    categories: ['ai', 'fullstack', 'backend', 'tools'],
+    searchKeywords: 'opspilot ai sre on-call incident response root cause investigation remediation human approval recovery telemetry',
+    metrics: [
+      { label: 'Core Focus', value: 'Root-Cause AI' },
+      { label: 'Safety Gate', value: 'Human-Approved' },
+      { label: 'Workflow', value: 'Detect → Verify' },
+    ],
+    widgetType: 'agent-loop',
+    widgetData: {
+      filename: 'incident_remediation.ts',
+      badgeText: 'RCA_VERIFIED [HITL]',
+      stats: [
+        { label: 'DETECTION', value: 'Service Degradation' },
+        { label: 'REMEDIATION', value: 'Human-Approved Fix', highlight: true },
+        { label: 'POST-FIX', value: 'Recovery Verified' },
+      ],
+      extraNote: 'Highlight: AI-powered root-cause investigation and human-approved remediation.',
+    },
+    tags: ['TypeScript', 'React', 'Node.js', 'AI Agents', 'Observability'],
+    githubUrl: 'https://github.com/AdityaP116/OpsPilot-AI',
+    demoUrl: 'https://ops-pilot-a.vercel.app/',
+    architectureDetails: {
+      problem: 'On-call engineers face alert fatigue and slow manual triage when correlating logs, metrics, and recent deployments during live service degradation.',
+      solution: 'Built an autonomous AI SRE platform that detects service degradation, performs evidence-backed root-cause investigation, proposes validated fixes behind a human-in-the-loop approval gate, and verifies post-remediation recovery.',
+      keyDecisions: [
+        'Enforced human-in-the-loop approval before executing any proposed remediation action.',
+        'Grounded root-cause hypotheses in observable evidence rather than unverified LLM guesses.',
+        'Added automated post-fix verification to confirm service recovery after remediation.'
+      ],
+      technicalArchitecture: 'Telemetry / Alert Ingest -> Evidence-Backed RCA Agent -> Validated Fix Proposal -> Human Approval Gate -> Recovery Verification',
+      throughputBenchmark: 'End-to-end incident triage from degradation detection through human-approved remediation and recovery verification.',
+      stackBreakdown: [
+        { category: 'AI & Investigation', tool: 'Evidence-Backed AI Agents', reason: 'Correlates incident signals to surface verifiable root causes.' },
+        { category: 'Safety & Control', tool: 'Human-in-the-Loop Gate', reason: 'Ensures engineers review and approve fixes before execution.' },
+        { category: 'Frontend', tool: 'React & TypeScript', reason: 'Responsive incident timeline, evidence view, and approval controls.' },
+      ]
+    }
+  },
+  {
+    id: 'regnify',
+    prjCode: 'PRJ-09',
+    title: 'Regnify',
+    subtitle: 'AI Regulatory Intelligence · Compliance',
+    status: 'Active Prototype',
+    description: 'AI-powered regulatory intelligence and compliance platform that monitors regulatory updates, simplifies complex regulations, identifies business relevance, and converts compliance requirements into actionable tasks.',
+    categories: ['ai', 'fullstack'],
+    searchKeywords: 'regnify regulatory intelligence compliance monitoring tasks business relevance ai simplification',
+    metrics: [
+      { label: 'Core Focus', value: 'RegTech AI' },
+      { label: 'Output', value: 'Actionable Tasks' },
+      { label: 'Workflow', value: 'Monitor → Comply' },
+    ],
+    widgetType: 'vector-retrieval',
+    widgetData: {
+      filename: 'compliance_mapper.ts',
+      badgeText: 'REG_SYNC [ACTIVE]',
+      stats: [
+        { label: 'MONITORING', value: 'Regulatory Updates' },
+        { label: 'RELEVANCE', value: 'Business Impact', highlight: true },
+        { label: 'EXECUTION', value: 'Actionable Tasks' },
+      ],
+      extraNote: 'Highlight: Automated regulatory intelligence and compliance tracking.',
+    },
+    tags: ['TypeScript', 'React', 'AI / LLM', 'Compliance', 'Full-Stack'],
+    githubUrl: 'https://github.com/AdityaP116/Regnify',
+    demoUrl: 'https://regnify-five.vercel.app/',
+    architectureDetails: {
+      problem: 'Organizations struggle to track frequent regulatory updates, interpret dense legal language, and translate obligations into concrete operational tasks.',
+      solution: 'Developed an AI-powered regulatory intelligence platform that monitors updates, simplifies complex regulations, assesses business relevance, and converts compliance requirements into trackable action items.',
+      keyDecisions: [
+        'Structured regulatory ingestion to separate raw policy text from simplified plain-language summaries.',
+        'Mapped regulatory clauses to business relevance criteria to filter out non-applicable noise.',
+        'Converted identified obligations directly into actionable compliance tasks.'
+      ],
+      technicalArchitecture: 'Regulatory Feed -> AI Simplification & Relevance Filter -> Obligation Extractor -> Actionable Task Tracker',
+      throughputBenchmark: 'Automated end-to-end pipeline from regulatory update monitoring to actionable compliance task generation.',
+      stackBreakdown: [
+        { category: 'Intelligence', tool: 'AI Simplification & Relevance', reason: 'Distills complex regulatory text into clear business-relevant obligations.' },
+        { category: 'Workflow', tool: 'Task Conversion Engine', reason: 'Turns compliance requirements into trackable operational tasks.' },
+        { category: 'Interface', tool: 'React & TypeScript', reason: 'Clean compliance dashboard for monitoring and task tracking.' },
+      ]
+    }
+  },
+  {
     id: 'greenprint',
     prjCode: 'PRJ-01',
     title: 'GreenPrint',
@@ -142,11 +232,11 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
     id: 'intervai',
     prjCode: 'PRJ-03',
     title: 'IntervAI',
-    subtitle: 'Applied AI & Speech Systems',
+    subtitle: 'Collaborative · Applied AI & Speech',
     status: 'Research Engine',
-    description: 'An automated technical mock evaluation engine that parses natural speech into semantic transcripts, executing contextual scoring against standard FAANG algorithmic and systems-design rubrics.',
-    categories: ['ai', 'backend'],
-    searchKeywords: 'intervai speech systems whisper langchain python mock interview semantic transcripts scoring rubric nextjs fastapi llm audio evaluation',
+    description: 'Collaborative full-stack AI-powered mock interview and career intelligence platform featuring real-time speech recognition, Gemini-powered interview evaluation, adaptive follow-up questions, ATS resume analysis, and personalized learning roadmaps.',
+    categories: ['fullstack', 'ai', 'backend'],
+    searchKeywords: 'intervai collaborative speech recognition gemini interview evaluation adaptive follow-up ats resume analysis learning roadmap',
     metrics: [
       { label: 'STT Model', value: 'Whisper Turbo' },
       { label: 'Evaluator Chain', value: 'LangChain / LCEL' },
@@ -162,8 +252,8 @@ export const PORTFOLIO_PROJECTS: ProjectItem[] = [
       ],
       extraNote: '>> Prompt: System-design latency & partition tradeoffs analyzed. Rubric: Big-O 85%, Architecture 92%, Verification 88%.',
     },
-    tags: ['Python', 'Whisper', 'LangChain', 'Next.js', 'FastAPI'],
-    githubUrl: 'https://github.com/AdityaP116',
+    tags: ['React', 'TypeScript', 'Gemini AI', 'Speech Recognition', 'Full-Stack'],
+    githubUrl: 'https://github.com/aaryanman29-beep/IntervAI',
     architectureDetails: {
       problem: 'Engineering students and junior developers lack objective, structured mock interview practice with immediate feedback on algorithmic rationale and architectural tradeoffs.',
       solution: 'Engineered an audio streaming pipeline leveraging OpenAI Whisper for low-latency transcription fed directly into a multi-stage LangChain LCEL evaluation harness that outputs structured JSON report cards.',

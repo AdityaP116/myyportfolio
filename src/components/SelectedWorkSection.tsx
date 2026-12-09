@@ -29,6 +29,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({
   const [isRubricScoring, setIsRubricScoring] = useState<boolean>(false);
 
   // Find featured projects
+  const opsPilotPrj = projects.find((p) => p.id === 'opspilot-ai') || projects[0];
   const greenPrintPrj = projects.find((p) => p.id === 'greenprint') || projects[0];
   const voteMargPrj = projects.find((p) => p.id === 'votemarg') || projects[1];
   const intervAiPrj = projects.find((p) => p.id === 'intervai') || projects[2];
@@ -72,6 +73,114 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({
 
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 gap-space-xl">
+          {/* Featured Project: OpsPilot AI */}
+          <article className="rounded-xl bg-surface-container-lowest border border-primary/40 shadow-sm overflow-hidden hover:border-primary/70 transition-all flex flex-col lg:flex-row group">
+            <div className="lg:w-7/12 p-space-lg lg:p-space-xl flex flex-col justify-between gap-space-lg">
+              <div className="flex flex-col gap-space-sm">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-mono-sm text-label-mono-sm uppercase font-semibold">
+                    Autonomous AI SRE · Featured
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-surface-container border border-outline-variant/40 font-label-mono-sm text-label-mono-sm text-on-surface-variant">
+                    Active Prototype
+                  </span>
+                </div>
+                <h3 className="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight group-hover:text-primary transition-colors">
+                  OpsPilot AI
+                </h3>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  Autonomous AI SRE and on-call incident response platform that detects service degradation, investigates root causes using evidence-backed AI, proposes validated fixes with human approval, and verifies recovery.
+                </p>
+
+                {/* Metrics Callout Strip */}
+                <div className="grid grid-cols-3 gap-2 py-space-sm px-space-md rounded bg-surface-container-low border border-outline-variant/30 font-label-mono-sm text-label-mono-sm my-2">
+                  <div>
+                    <div className="text-[10px] uppercase text-on-surface-variant">Core Focus</div>
+                    <div className="text-on-surface font-semibold">Root-Cause AI</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase text-on-surface-variant">Safety Gate</div>
+                    <div className="text-on-surface font-semibold">Human-Approved</div>
+                  </div>
+                  <div>
+                    <div className="text-[10px] uppercase text-on-surface-variant">Workflow</div>
+                    <div className="text-on-surface font-semibold">Detect → Verify</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-space-md pt-space-xs border-t border-outline-variant/20">
+                <div className="flex flex-wrap gap-1.5">
+                  <span className="px-2 py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">TypeScript</span>
+                  <span className="px-2 py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">React</span>
+                  <span className="px-2 py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">Node.js</span>
+                  <span className="px-2 py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">AI Agents</span>
+                  <span className="px-2 py-1 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm">Observability</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-space-md">
+                  <button
+                    onClick={() => onOpenProjectDeepDive(opsPilotPrj)}
+                    className="inline-flex items-center gap-1.5 text-primary hover:text-on-surface font-body-sm text-body-sm font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>View Case Study</span>
+                    <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  </button>
+                  <a
+                    href="https://ops-pilot-a.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-primary hover:text-on-surface font-body-sm text-body-sm font-semibold transition-colors"
+                  >
+                    <span>Live Demo</span>
+                    <span className="material-symbols-outlined text-[14px]">open_in_new</span>
+                  </a>
+                  <a
+                    href="https://github.com/AdityaP116/OpsPilot-AI"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors"
+                  >
+                    <span>Source Code</span>
+                    <span className="material-symbols-outlined text-[14px]">code</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Synthetic Interface Artifact */}
+            <div className="lg:w-5/12 bg-surface-container-low border-t lg:border-t-0 lg:border-l border-outline-variant/30 p-space-md flex flex-col justify-center">
+              <div className="bg-surface-container-lowest rounded-lg border border-outline-variant/40 p-4 shadow-sm flex flex-col gap-3">
+                <div className="flex items-center justify-between border-b border-outline-variant/20 pb-2">
+                  <span className="font-label-mono-sm text-label-mono-sm font-semibold text-on-surface">
+                    Incident Response Pipeline
+                  </span>
+                  <span className="text-[11px] font-label-mono-sm text-primary font-medium flex items-center gap-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                    HITL GATED
+                  </span>
+                </div>
+                <div className="flex flex-col gap-2 font-label-mono-sm text-label-mono-sm">
+                  <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/20 flex items-center justify-between">
+                    <span className="text-on-surface-variant">1. Service Degradation</span>
+                    <span className="text-on-surface font-semibold">Detected</span>
+                  </div>
+                  <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/20 flex items-center justify-between">
+                    <span className="text-on-surface-variant">2. Evidence-Backed RCA</span>
+                    <span className="text-primary font-semibold">Verified</span>
+                  </div>
+                  <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/20 flex items-center justify-between">
+                    <span className="text-on-surface-variant">3. Fix Proposal</span>
+                    <span className="text-on-surface font-semibold">Human-Approved</span>
+                  </div>
+                  <div className="p-2.5 rounded bg-surface-container-low border border-outline-variant/20 flex items-center justify-between">
+                    <span className="text-on-surface-variant">4. Post-Fix Check</span>
+                    <span className="text-primary font-semibold">Recovery Confirmed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
           {/* Project 1: GreenPrint */}
           <article className="rounded-xl bg-surface-container-lowest border border-outline-variant/40 shadow-sm overflow-hidden hover:border-primary/40 transition-all flex flex-col lg:flex-row group">
             <div className="lg:w-7/12 p-space-lg lg:p-space-xl flex flex-col justify-between gap-space-lg">
@@ -125,7 +234,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </button>
                   <a
-                    href="https://github.com/AdityaP116"
+                    href="https://github.com/aaryanman29-beep/IntervAI"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors"
@@ -277,7 +386,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </button>
                   <a
-                    href="https://github.com/AdityaP116"
+                    href="https://github.com/aaryanman29-beep/IntervAI"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors"
@@ -403,7 +512,7 @@ export const SelectedWorkSection: React.FC<SelectedWorkSectionProps> = ({
                     <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                   </button>
                   <a
-                    href="https://github.com/AdityaP116"
+                    href="https://github.com/aaryanman29-beep/IntervAI"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors"

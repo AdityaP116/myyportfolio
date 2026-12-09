@@ -146,16 +146,29 @@ export const ArchitectureModal: React.FC<ArchitectureModalProps> = ({
         </div>
 
         {/* Footer actions */}
-        <div className="px-6 py-4 bg-surface-container-low border-t border-outline-variant/40 flex items-center justify-between">
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-inverse-surface text-inverse-on-surface font-label-mono-sm text-label-mono-sm hover:bg-primary transition-colors shadow-xs"
-          >
-            <span className="material-symbols-outlined text-[16px]">terminal</span>
-            <span>View GitHub Repository</span>
-          </a>
+        <div className="px-6 py-4 bg-surface-container-low border-t border-outline-variant/40 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-inverse-surface text-inverse-on-surface font-label-mono-sm text-label-mono-sm hover:bg-primary transition-colors shadow-xs"
+            >
+              <span className="material-symbols-outlined text-[16px]">terminal</span>
+              <span>View GitHub Repository</span>
+            </a>
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label-mono-sm text-label-mono-sm hover:bg-primary/90 transition-colors shadow-xs"
+              >
+                <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+                <span>Live Demo</span>
+              </a>
+            )}
+          </div>
           <button
             onClick={onClose}
             className="px-4 py-2 rounded bg-surface-container text-on-surface font-label-mono-sm text-label-mono-sm hover:bg-surface-container-high transition-colors cursor-pointer border border-outline-variant/40"

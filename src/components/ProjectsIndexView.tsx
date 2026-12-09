@@ -389,7 +389,7 @@ export const ProjectsIndexView: React.FC<ProjectsIndexViewProps> = ({
                           </span>
                         ))}
                       </div>
-                      <div className="flex items-center justify-between pt-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                         <button
                           onClick={() => onOpenProjectDeepDive(prj)}
                           className="inline-flex items-center gap-1 font-label-mono-sm text-label-mono-sm font-semibold text-primary hover:text-on-primary-fixed-variant transition-colors cursor-pointer"
@@ -397,16 +397,30 @@ export const ProjectsIndexView: React.FC<ProjectsIndexViewProps> = ({
                           <span>View Architecture Deep-Dive</span>
                           <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
                         </button>
-                        <a
-                          href={prj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="Repository Source"
-                          className="inline-flex items-center gap-1 font-label-mono-sm text-label-mono-sm text-on-surface-variant hover:text-on-surface transition-colors"
-                        >
-                          <span className="material-symbols-outlined text-[15px]">code</span>
-                          <span>Source Code ↗</span>
-                        </a>
+                        <div className="flex items-center gap-3">
+                          {prj.demoUrl && (
+                            <a
+                              href={prj.demoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              title="Live Demo"
+                              className="inline-flex items-center gap-1 font-label-mono-sm text-label-mono-sm text-primary hover:text-on-surface transition-colors"
+                            >
+                              <span className="material-symbols-outlined text-[15px]">open_in_new</span>
+                              <span>Live Demo</span>
+                            </a>
+                          )}
+                          <a
+                            href={prj.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Repository Source"
+                            className="inline-flex items-center gap-1 font-label-mono-sm text-label-mono-sm text-on-surface-variant hover:text-on-surface transition-colors"
+                          >
+                            <span className="material-symbols-outlined text-[15px]">code</span>
+                            <span>Source Code ↗</span>
+                          </a>
+                        </div>
                       </div>
                     </div>
                   </article>
